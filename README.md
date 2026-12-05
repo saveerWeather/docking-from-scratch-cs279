@@ -1,4 +1,29 @@
-# Vina scoring function: reimplementation and analysis
+# Docking from scratch
+
+AutoDock Vina's scoring function, reimplemented from its published form and
+taken apart to ask what it is actually doing.
+
+An empirical docking score is five physics-inspired terms summed with fitted
+weights. The weights say how much each term contributes to a number; they do
+not say which term decided a ranking. This work measures that directly. Each
+term's *decisive set* is the set of pose comparisons whose verdict flips when
+that term alone is switched off, which isolates where a term carries a
+decision rather than merely contributing to one. The terms are then analyzed
+jointly, by fitting decision trees to the crystal-versus-decoy comparisons and
+to Vina's own verdicts, to see whether the weighted sum hides a hierarchy.
+
+Three findings, each in `paper/writeup.pdf`:
+
+- Two of the five terms do almost all the deciding. `hbond` decides alone in
+  15.6% of comparisons and is right 99.7% of the time; `repulsion` decides
+  alone in 10.6% and is right only 59.5%, an artifact of comparing an
+  unrelaxed crystal pose against poses already optimized against overlap.
+- A depth-two tree over just those two terms matches the five-term function:
+  0.9415 pairwise accuracy against 0.9394, with seven parameters against five.
+- It is not the same function. The tree and the published weights disagree on
+  10.3% of comparisons, and trained on Vina's own verdicts no readable tree
+  reproduces them — a depth-six tree reaches 91.9% fidelity, below the 93.94%
+  a constant predictor gets.
 
 Saveer Jain
 

@@ -83,12 +83,22 @@ def have_structures():
 
 def check_inputs():
     missing = [p for p in REQUIRED_INPUTS if not p.exists()]
-    if missing:
+    if not missing:
+        return
+    print("Pose data not found locally. Fetching it from Hugging Face.\n")
+    fetch = ROOT / "fetch_data.py"
+    if not fetch.exists():
         print("MISSING REQUIRED INPUT:")
         for p in missing:
             print(f"  {p}")
-        print("\nThese ship with the repository. If you cloned without them, "
-              "see README.md.")
+        sys.exit(1)
+    if subprocess.run([sys.executable, str(fetch)], cwd=str(ROOT)).returncode:
+        sys.exit(1)
+    still = [p for p in REQUIRED_INPUTS if not p.exists()]
+    if still:
+        print("MISSING REQUIRED INPUT after download:")
+        for p in still:
+            print(f"  {p}")
         sys.exit(1)
 
 

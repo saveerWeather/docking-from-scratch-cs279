@@ -18,6 +18,17 @@ python generate_paper_results.py --only 7    # one stage, for debugging
 
 Results are written to `results/`. Figures are written to `figs/`.
 
+## Data
+
+The structures and pose data live on Hugging Face, not in this archive:
+
+    python fetch_data.py      # ~72 MB, resumable, safe to re-run
+
+`generate_paper_results.py` calls this automatically if the data is missing,
+so running it directly also works.
+
+    https://huggingface.co/datasets/saveerjain/docking-from-scratch-cs279
+
 ## Requirements
 
 ```sh

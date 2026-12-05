@@ -1,6 +1,6 @@
 # Vina scoring function: reimplementation and analysis
 
-CS279 final project — Saveer Jain (`saveerja`)
+Saveer Jain
 
 ## Run
 
@@ -20,7 +20,7 @@ Results are written to `results/`. Figures are written to `figs/`.
 
 ## The report
 
-    paper/writeup.pdf     the submitted report
+    paper/writeup.pdf     the report
     paper/main.tex        its source
     paper/figs/           the figures it uses
 
@@ -39,7 +39,7 @@ The structures and pose data live on Hugging Face, not in this archive:
 `generate_paper_results.py` calls this automatically if the data is missing,
 so running it directly also works.
 
-    https://huggingface.co/datasets/saveerjain/docking-from-scratch-cs279
+    https://huggingface.co/datasets/saveerjain/vina-scoring-data
 
 ## Requirements
 

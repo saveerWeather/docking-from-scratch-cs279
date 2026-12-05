@@ -11,7 +11,7 @@ not re-downloaded. Roughly 72 MB.
 import sys
 from pathlib import Path
 
-REPO = "saveerjain/docking-from-scratch-cs279"
+REPO = "saveerjain/vina-scoring-data"
 HERE = Path(__file__).resolve().parent
 WANTED = ["data/*", "results/*"]
 
